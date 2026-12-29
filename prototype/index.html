@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>JobTrack — Simple job costs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="calculations.js?v=3" defer></script>
+  <script src="exports.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="JobCosting home">
+        <span class="brand-mark">J<span>+</span></span>
+        <span class="brand-copy"><strong>Job<span>Track</span></strong><small>JOBS &amp; COSTS</small></span>
+      </a>
+      <div class="workspace-label">YOUR BUSINESS</div>
+      <div class="workspace-switch"><span class="workspace-icon">✓</span><span><strong>Your business</strong><small>Job cost overview</small></span></div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-link" data-view="jobs"><span class="nav-icon">▤</span>Jobs<span class="nav-count" id="nav-job-count">0</span></button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">▥</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✳</div><strong>Keep it up to date.</strong><p>Add a job and its costs together, then see your profit change as you go.</p><button id="quick-cost-button">＋ Add job or cost</button></div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span>Settings &amp; backup</button>
+        <div class="profile-row"><div class="avatar">Y</div><span><strong>You</strong><small>Business owner</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><div class="breadcrumbs"><span>JobTrack</span><b>/</b><strong id="breadcrumb-current">Free calculator</strong></div><div class="topbar-actions"><span class="today-label" id="today-label"></span><a class="auth-link" href="/login">Sign in</a><a class="auth-link auth-link-primary" href="/signup">Create account</a></div></header>
+      <div class="page-content" id="page-content"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="entry-dialog" class="modal entry-modal">
+    <form id="entry-form" method="dialog">
+      <div class="modal-header"><div><span class="eyebrow">ONE SIMPLE ENTRY</span><h2 id="entry-dialog-title">Add a job &amp; cost</h2><p class="entry-intro">Keep the job details and spending together.</p></div><button class="modal-close" type="button" data-close="entry-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" name="entryMode"><input type="hidden" name="jobId"><input type="hidden" name="editingJobId"><input type="hidden" name="editingCostId">
+      <div class="form-grid">
+        <label class="field span-2" id="job-picker"><span id="job-picker-label">Choose a job</span><select name="jobSelect" id="entry-job-select"></select></label>
+      </div>
+      <section id="job-fields" class="entry-section">
+        <div class="entry-section-heading"><span class="entry-step">1</span><div><h3>Job details</h3><p>Just the basics to keep this work organized.</p></div></div>
+        <div class="form-grid"><label class="field span-2">Job name<input name="name" required maxlength="80" placeholder="e.g. Smith bathroom remodel" data-job-field></label><label class="field">Customer<input name="customer" required maxlength="80" placeholder="Who is the job for?" data-job-field></label><label class="field">Job stage<select name="status" data-job-field><option value="active">In progress</option><option value="quoted">Quote sent</option><option value="completed">Finished</option><option value="archived">Archived</option></select></label><label class="field">Price for the job<input name="price" type="number" min="0" step="0.01" value="0" data-job-field></label><label class="field">Planned cost limit<input name="budget" type="number" min="0" step="0.01" value="0" data-job-field></label><label class="field">Start date<input name="startDate" type="date" data-job-field></label><label class="field">Expected finish<input name="dueDate" type="date" data-job-field></label><label class="field span-2">Job notes<textarea name="notes" rows="2" maxlength="500" placeholder="What work is included?" data-job-field></textarea></label></div>
+      </section>
+      <section class="entry-section cost-entry-section">
+        <div class="entry-section-heading"><span class="entry-step" id="cost-step">2</span><div><h3 id="cost-section-title">Add a cost now <span>(optional)</span></h3><p>Profit updates as you enter an amount.</p></div></div>
+        <div class="cost-row-list" id="cost-rows"></div>
+        <button class="add-cost-line" type="button" data-action="add-cost-row"><span>＋</span> Add another cost</button>
+      </section>
+      <section id="live-estimate" class="live-estimate" aria-live="polite" aria-atomic="true">
+        <div class="estimate-cost"><span>Costs after this entry</span><strong id="preview-costs">$0</strong></div>
+        <div class="estimate-divider"></div>
+        <div class="estimate-profit"><span id="preview-label">Estimated profit</span><strong id="preview-profit">$0</strong><small id="preview-note">Before overhead and tax</small></div>
+      </section>
+      <div class="modal-footer"><button class="button button-quiet" type="button" data-close="entry-dialog">Cancel</button><button class="button button-primary" id="entry-submit" type="submit">Save job &amp; cost</button></div>
+    </form>
+  </dialog>
+  <template id="cost-row-template">
+    <div class="cost-line" data-cost-row>
+      <div class="cost-line-main">
+        <label class="field">Cost type<select data-cost-category><option>Labor</option><option>Materials</option><option>Subcontractor</option><option>Equipment</option><option>Travel</option><option>Other</option></select></label>
+        <label class="field">What was it for?<input data-cost-description maxlength="180" placeholder="e.g. Timber for framing"></label>
+        <label class="field">Amount<input data-cost-amount type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal"></label>
+        <button class="remove-cost-line" type="button" data-action="remove-cost-row" aria-label="Remove this cost" title="Remove cost">×</button>
+      </div>
+      <details class="cost-line-extra"><summary>Optional date and receipt details</summary><div class="cost-line-extra-fields"><label class="field">Date<input data-cost-date type="date"></label><label class="field">Receipt or reference<input data-cost-reference maxlength="60" placeholder="Receipt number, hours…"></label></div></details>
+    </div>
+  </template>
+</body>
+</html>

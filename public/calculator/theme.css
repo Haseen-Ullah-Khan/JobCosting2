@@ -1,0 +1,137 @@
+/* A sturdy, easy-to-scan theme for people on the job site or in the office. */
+:root {
+  --ink: #202d31;
+  --muted: #657278;
+  --line: #dce2de;
+  --paper: #ffffff;
+  --canvas: #f3f3ee;
+  --green: #17665f;
+  --green-dark: #10544f;
+  --green-pale: #e7f1ed;
+  --amber: #a96616;
+  --red: #ad4d3e;
+  --shadow: 0 12px 32px rgba(28, 43, 44, .1);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+}
+
+body { font-size: 15px; }
+.brand-mark { background: #17665f; border-radius: 9px; }
+.brand-copy strong { font-family: "Segoe UI", Arial, sans-serif; font-size: 19px; letter-spacing: -.5px; }
+.brand-copy strong span { color: #d18a2f; }
+.brand-copy small { font-size: 10px; letter-spacing: 1.2px; }
+.workspace-label, .eyebrow { color: #69777b; }
+.workspace-switch { background: #f8f8f5; }
+.nav-link { min-height: 44px; font-size: 14px; color: #4f5e62; }
+.nav-link.active { color: #10544f; }
+.tip-card { background: #f5f1e8; border-color: #ebe3d4; }
+.tip-icon { color: #a96616; }
+.page-content { max-width: 1420px; }
+.page-heading h1 { font-family: "Segoe UI", Arial, sans-serif; font-size: 29px; letter-spacing: -.6px; }
+.page-heading p { font-size: 14px; color: #657278; }
+.button { min-height: 42px; font-size: 13px; border-radius: 8px; }
+.button-primary { background: #17665f; }
+.button-primary:hover { background: #10544f; }
+.stat-card { min-height: 124px; padding: 19px; }
+.stat-top { font-size: 13px; color: #536166; }
+.stat-icon { background: #edf2ed; color: #17665f; }
+.stat-value { font-family: "Segoe UI", Arial, sans-serif; font-size: 26px; letter-spacing: -.5px; }
+.stat-caption { font-size: 12px; color: #657278; }
+.panel-title { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; }
+.panel-subtitle { font-size: 12px; color: #657278; }
+.data-table th { font-size: 10px; color: #59696d; }
+.data-table td { font-size: 12px; }
+.job-name { font-size: 13px; }
+.job-customer { font-size: 11px; }
+.status-pill { font-size: 10px; }
+.attention-copy strong, .activity-copy, .activity-amount { font-size: 12px; }
+.attention-copy small, .stat-caption { line-height: 1.45; }
+.control, .field input, .field select, .field textarea { min-height: 42px; font-size: 13px; }
+.field { font-size: 12px; }
+.job-main h3 { font-size: 14px; }
+.job-main p { font-size: 11px; }
+.job-metric span { font-size: 10px; }
+.job-metric strong { font-size: 12px; }
+.detail-title h1 { font-family: "Segoe UI", Arial, sans-serif; }
+.settings-card h2 { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; }
+.settings-card p { font-size: 13px; }
+.empty-state { font-size: 12px; }
+.empty-state strong { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; }
+.demo-note { font-size: 12px; line-height: 1.5; }
+.heading-actions,.download-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.heading-actions{gap:10px}.button-download{min-height:36px;padding:7px 10px;background:#fff;border:1px solid #dce5df;color:#31594b;font-size:11px;font-weight:700;white-space:nowrap}.button-download:hover{background:#f0f6f2;border-color:#a8c5b3;color:#10544f}.receipt-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-4px 0 15px;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:10px}.receipt-toolbar>div:first-child{display:grid;gap:3px}.receipt-toolbar strong{font-size:13px}.receipt-toolbar span{font-size:11px;color:var(--muted)}.job-downloads{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px;padding-top:10px;border-top:1px solid #edf0ed}.job-downloads .button-download{min-height:30px;padding:5px 9px;font-size:10px}
+@media(max-width:1120px){.heading-actions{align-items:flex-end;flex-direction:column;gap:7px}}
+@media(max-width:800px){.receipt-toolbar{align-items:flex-start;flex-direction:column}.receipt-toolbar .download-actions{justify-content:flex-start}.heading-actions{align-items:flex-end}.job-downloads{justify-content:flex-start}}
+@media(max-width:540px){.heading-actions{align-items:stretch;width:100%}.heading-actions>.button{align-self:flex-end}.heading-actions .download-actions{justify-content:flex-end}.receipt-toolbar{padding:12px}.job-downloads{grid-column:1/-1}.detail-actions{flex-wrap:wrap;justify-content:flex-end}}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #d18a2f;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+.segmented { flex-wrap: wrap; }
+.segmented button { font-size: 11px; }
+.job-actions .mini-icon { min-width: 34px; min-height: 34px; }
+.nav-count { font-variant-numeric: tabular-nums; }
+.auth-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; color: #455258; background: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
+.auth-link:hover { border-color: #a8bbb3; }
+.auth-link-primary { color: #fff; background: var(--green); border-color: var(--green); }
+.auth-link-primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+@media (max-width: 540px) {
+  .topbar { padding: 0 10px; gap: 8px; }
+  .topbar-actions { gap: 6px; }
+  .auth-link { min-height: 36px; padding: 7px 9px; font-size: 11px; }
+  .today-label { display: none; }
+  .page-heading h1 { font-size: 24px; }
+  .page-heading p { font-size: 13px; line-height: 1.45; }
+  .stat-card { padding: 14px; }
+  .stat-top { font-size: 12px; }
+  .stat-value { font-size: 22px; }
+  .stat-caption { font-size: 11px; }
+  .button { min-height: 44px; }
+}
+
+/* A single calm entry flow for job details, costs, and live margin feedback. */
+.entry-modal { width: min(720px, calc(100% - 28px)); max-height: min(92vh, 920px); overflow-y: auto; }
+.entry-modal form { padding: 24px; }
+.entry-modal .modal-header { margin-bottom: 16px; }
+.entry-intro { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.entry-section { padding: 18px 0; border-top: 1px solid var(--line); }
+.entry-section[hidden], #job-picker[hidden], #job-fields[hidden] { display: none; }
+.entry-section-heading { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 15px; }
+.entry-step { display: grid; flex: 0 0 28px; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: var(--green-pale); color: var(--green-dark); font-size: 12px; font-weight: 800; }
+.entry-section-heading h3 { margin: 1px 0 4px; color: var(--ink); font-size: 14px; }
+.entry-section-heading h3 span { color: var(--muted); font-size: 11px; font-weight: 500; }
+.entry-section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.entry-modal #job-picker { margin: 4px 0 17px; }
+.live-estimate { display: grid; grid-template-columns: 1fr 1px 1.2fr; align-items: center; gap: 20px; padding: 17px 19px; border: 1px solid #d9e9dc; border-radius: 12px; background: linear-gradient(115deg, #f0f7f0, #f6f8f2); transition: background .2s, border-color .2s, transform .2s; }
+.live-estimate.estimate-positive { border-color: #c7e2ce; }
+.live-estimate.estimate-negative { border-color: #efd0cb; background: linear-gradient(115deg, #fcf1ee, #fff8f5); }
+.estimate-divider { align-self: stretch; background: var(--line); }
+.estimate-cost span, .estimate-profit span { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+.estimate-cost strong { display: block; margin-top: 6px; color: var(--ink); font-size: 19px; font-variant-numeric: tabular-nums; }
+.estimate-profit strong { display: block; margin-top: 4px; color: #267247; font-size: 25px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; transition: color .2s, transform .2s; }
+.estimate-negative .estimate-profit strong { color: #b3473c; }
+.estimate-profit small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+.entry-modal .modal-footer { margin-top: 17px; }
+.cost-row-list { display: grid; gap: 10px; }
+.cost-line { padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: #fcfdfb; }
+.cost-line-main { display: grid; grid-template-columns: .9fr 1.4fr .8fr 34px; align-items: end; gap: 10px; }
+.cost-line-main .field input, .cost-line-main .field select { min-height: 42px; }
+.remove-cost-line { width: 34px; height: 40px; border: 1px solid transparent; border-radius: 8px; background: #f4f5f2; color: #78817d; font-size: 21px; }
+.remove-cost-line:hover { border-color: #efd0cb; background: #fcf1ee; color: #b3473c; }
+.cost-line-extra { margin: 9px 0 0 1px; }
+.cost-line-extra summary { width: fit-content; color: var(--muted); font-size: 11px; cursor: pointer; }
+.cost-line-extra-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 11px; }
+.add-cost-line { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 11px; border: 1px dashed #a9c5b2; border-radius: 8px; background: #f6faf6; color: var(--green-dark); font-size: 12px; font-weight: 700; }
+.add-cost-line:hover { border-style: solid; background: var(--green-pale); }
+.add-cost-line span { font-size: 17px; line-height: 1; }
+
+@media (max-width: 540px) {
+  .entry-modal form { padding: 18px 16px; }
+  .live-estimate { gap: 12px; padding: 14px; }
+  .estimate-cost strong { font-size: 16px; }
+  .estimate-profit strong { font-size: 21px; }
+  .cost-line { padding: 10px; }
+  .cost-line-main { grid-template-columns: 1fr 1fr 34px; gap: 8px; }
+  .cost-line-main .field:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .cost-line-main .field:nth-child(2) { grid-column: 1 / 3; grid-row: 2; }
+  .cost-line-main .field:nth-child(3) { grid-column: 2; grid-row: 1; }
+  .cost-line-main .remove-cost-line { grid-column: 3; grid-row: 1; }
+  .cost-line-extra-fields { grid-template-columns: 1fr; }
+}
